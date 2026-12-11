@@ -9,6 +9,7 @@ index.html    page content (look for TODO comments)
 muse.html     Muse page: books, articles and pursuits (look for TODO comments)
 styles.css    design tokens (colors, fonts) at the top, light + dark themes
 script.js     theme toggle, local clock, scroll reveals
+gallery.html  unlisted photo gallery (not linked; listed in sitemap.xml)
 404.html      not-found page
 CNAME         custom domain for GitHub Pages
 ```

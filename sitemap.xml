@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://shakirnasim.com/</loc>
+    <image:image><image:loc>https://shakirnasim.com/assets/shakir.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://shakirnasim.com/muse</loc>
+  </url>
+  <url>
+    <loc>https://shakirnasim.com/gallery</loc>
+    <image:image><image:loc>https://shakirnasim.com/assets/shakir-nasim-circle-event.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shakirnasim.com/assets/shakir-nasim-founder-event.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shakirnasim.com/assets/shakir-nasim-basketball.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shakirnasim.com/assets/shakir-nasim-basketball-team.jpg</image:loc></image:image>
   </url>
 </urlset>
