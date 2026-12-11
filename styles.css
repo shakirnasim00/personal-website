@@ -687,6 +687,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .gallery img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 4px;
@@ -700,3 +701,5 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   text-transform: uppercase;
   color: var(--label);
 }
+.gallery__item--wide { grid-column: 1 / -1; }
+.gallery__item--wide img { aspect-ratio: 16 / 9; }
