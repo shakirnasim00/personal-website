@@ -680,7 +680,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px 24px;
 }
 .gallery figure { margin: 0; }
@@ -701,5 +701,12 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   text-transform: uppercase;
   color: var(--label);
 }
-.gallery__item--wide { grid-column: 1 / -1; }
-.gallery__item--wide img { aspect-ratio: 16 / 9; }
+/* Team photo spans two columns; 5:3 keeps it level with the 4:5 tile beside it */
+.gallery__item--wide { grid-column: span 2; }
+.gallery__item--wide img { aspect-ratio: 5 / 3; }
+@media (max-width: 640px) {
+  .gallery { grid-template-columns: 1fr; }
+  .gallery__item--wide { grid-column: auto; }
+  .gallery__item--wide img { aspect-ratio: 16 / 9; }
+  .gallery__item--small img { aspect-ratio: 16 / 9; object-position: 50% 75%; }
+}
