@@ -35,18 +35,18 @@
     "image": [
       {
         "@type": "ImageObject",
-        "contentUrl": "https://shakirnasim.com/assets/shakir-nasim-founder-event.jpg",
-        "name": "Shakir Nasim at a founder event",
-        "caption": "Shakir (Shak) Nasim smiling at a founder event, black-and-white portrait",
+        "contentUrl": "https://shakirnasim.com/assets/shakir-nasim-circle-event.jpg",
+        "name": "Shakir Nasim at a Circle event",
+        "caption": "Shakir (Shak) Nasim, left, at a Circle event, sitting behind a table that reads \"A simpler social media.\"",
         "creditText": "Shakir Nasim",
         "copyrightNotice": "Shakir Nasim",
         "about": { "@id": "https://shakirnasim.com/#person" }
       },
       {
         "@type": "ImageObject",
-        "contentUrl": "https://shakirnasim.com/assets/shakir.jpg",
-        "name": "Shakir Nasim, headshot",
-        "caption": "Shakir (Shak) Nasim, professional headshot",
+        "contentUrl": "https://shakirnasim.com/assets/shakir-nasim-founder-event.jpg",
+        "name": "Shakir Nasim at a founder event",
+        "caption": "Shakir (Shak) Nasim smiling at a founder event, black-and-white portrait",
         "creditText": "Shakir Nasim",
         "copyrightNotice": "Shakir Nasim",
         "about": { "@id": "https://shakirnasim.com/#person" }
@@ -77,7 +77,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=16" />
+  <link rel="stylesheet" href="/styles.css?v=17" />
 
   <!-- Apply saved theme before paint to avoid a flash -->
   <script>
@@ -131,6 +131,16 @@
              - add a matching ImageObject in the structured data above
              - add an <image:image> entry under /gallery in sitemap.xml -->
         <ul class="gallery">
+          <li class="gallery__item reveal gallery__item--wide">
+            <figure>
+              <picture>
+                <source srcset="/assets/shakir-nasim-circle-event.webp" type="image/webp" />
+                <img src="/assets/shakir-nasim-circle-event.jpg" width="2000" height="1600" loading="lazy" style="aspect-ratio: 3 / 2; object-position: 50% 100%"
+                     alt="Shakir (Shak) Nasim, left, at a Circle event, sitting behind a table that reads &quot;A simpler social media.&quot;" />
+              </picture>
+              <figcaption>Circle event</figcaption>
+            </figure>
+          </li>
           <li class="gallery__item reveal">
             <figure>
               <picture>
@@ -139,16 +149,6 @@
                      alt="Shakir (Shak) Nasim smiling at a founder event, black-and-white portrait" />
               </picture>
               <figcaption>Founder event</figcaption>
-            </figure>
-          </li>
-          <li class="gallery__item reveal">
-            <figure>
-              <picture>
-                <source srcset="/assets/shakir.webp" type="image/webp" />
-                <img src="/assets/shakir.jpg" width="500" height="500" loading="lazy"
-                     alt="Shakir (Shak) Nasim, professional headshot" />
-              </picture>
-              <figcaption>Portrait · Vancouver, BC</figcaption>
             </figure>
           </li>
           <li class="gallery__item reveal">
@@ -183,6 +183,6 @@
     </div>
   </footer>
 
-  <script src="/script.js?v=16" defer></script>
+  <script src="/script.js?v=17" defer></script>
 </body>
 </html>
