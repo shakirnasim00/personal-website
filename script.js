@@ -77,6 +77,58 @@
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  // Glass email button: light, tilt and pull follow the pointer on a soft spring
+  var glass = document.querySelector('.contact__email');
+  if (glass) {
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    // Pointer position relative to the centre, from -1 to 1
+    var pos = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, goal = { x: 0, y: 0 };
+    var frame = 0, last = 0;
+    var clamp = function (n) { return Math.max(-1, Math.min(1, n)); };
+    var paint = function () {
+      var set = function (name, value) { glass.style.setProperty(name, value); };
+      set('--x', (50 + pos.x * 50) + '%');
+      set('--y', (50 + pos.y * 50) + '%');
+      var k = calm.matches ? 0 : 1;
+      set('--rx', (-pos.y * 9 * k) + 'deg');
+      set('--ry', (pos.x * 8 * k) + 'deg');
+      set('--tx', (pos.x * 7 * k) + 'px');
+      set('--ty', (pos.y * 4 * k) + 'px');
+    };
+    var step = function (now) {
+      var dt = Math.min((now - last) / 1000, 1 / 30);
+      last = now;
+      var moving = false;
+      ['x', 'y'].forEach(function (a) {
+        vel[a] += ((goal[a] - pos[a]) * 170 - vel[a] * 17) * dt;
+        pos[a] += vel[a] * dt;
+        if (Math.abs(goal[a] - pos[a]) > 0.001 || Math.abs(vel[a]) > 0.01) moving = true;
+      });
+      if (!moving) { pos.x = goal.x; pos.y = goal.y; vel.x = vel.y = 0; }
+      paint();
+      frame = moving ? requestAnimationFrame(step) : 0;
+    };
+    var aim = function (x, y) {
+      goal.x = x;
+      goal.y = y;
+      if (calm.matches) { pos.x = x; pos.y = y; paint(); return; }
+      if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+    };
+    var follow = function (e) {
+      // Measure the wrapper, which stays still while the button moves
+      var r = glass.parentNode.getBoundingClientRect();
+      aim(
+        clamp((e.clientX - r.left - r.width / 2) / (glass.offsetWidth / 2)),
+        clamp((e.clientY - r.top - r.height / 2) / (glass.offsetHeight / 2))
+      );
+    };
+    var rest = function () { aim(0, 0); };
+    glass.addEventListener('pointerdown', follow);
+    glass.addEventListener('pointermove', follow);
+    glass.addEventListener('pointerleave', rest);
+    glass.addEventListener('pointercancel', rest);
+  }
+
   // Highlight the nav link for the section in view
   var links = Array.prototype.filter.call(document.querySelectorAll('.nav__links a'), function (a) {
     return a.getAttribute('href').charAt(0) === '#';

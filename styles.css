@@ -34,6 +34,16 @@
   --nav-filter: none;
   --nav-shadow: 0 8px 30px -18px rgba(37, 46, 51, 0.35);
 
+  /* Clear glass (email button) */
+  --glass-ink: #252e33;     /* white text would vanish on the white page */
+  --glass-fill: linear-gradient(180deg, rgba(79, 107, 126, 0.07), rgba(79, 107, 126, 0) 45%, rgba(79, 107, 126, 0.05));
+  --glass-edge: rgba(79, 107, 126, 0.32);
+  --glass-shine: #ffffff;
+  --glass-shade: rgba(79, 107, 126, 0.22);
+  --glass-drop: rgba(37, 46, 51, 0.35);
+  --glass-light: rgba(110, 156, 186, 0.3);
+  --glass-rim: #4f6b7e;
+
   /* Slate gradient used behind the whole page in dark mode */
   --hero-grad: linear-gradient(105deg, #3f484f 0%, #55616b 42%, #7e8d99 78%, #9aaab6 100%);
 
@@ -73,6 +83,14 @@
     --pill-bg: rgba(26, 31, 35, 0.5);
     --section-scrim: linear-gradient(105deg, rgba(26, 31, 35, 0) 5%, rgba(26, 31, 35, 0.55) 70%);
     --footer-bg: rgba(26, 31, 35, 0.62);
+    --glass-ink: #ffffff;
+    --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.06));
+    --glass-edge: rgba(255, 255, 255, 0.3);
+    --glass-shine: rgba(255, 255, 255, 0.5);
+    --glass-shade: rgba(255, 255, 255, 0.16);
+    --glass-drop: rgba(16, 20, 23, 0.55);
+    --glass-light: rgba(200, 225, 240, 0.2);
+    --glass-rim: #ffffff;
     --nav-bg: rgba(255, 255, 255, 0.07);
     --nav-border: rgba(255, 255, 255, 0.18);
     --nav-link: #ffffff;
@@ -108,6 +126,14 @@
   --pill-bg: rgba(26, 31, 35, 0.5);
   --section-scrim: linear-gradient(105deg, rgba(26, 31, 35, 0) 5%, rgba(26, 31, 35, 0.55) 70%);
   --footer-bg: rgba(26, 31, 35, 0.62);
+  --glass-ink: #ffffff;
+  --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.06));
+  --glass-edge: rgba(255, 255, 255, 0.3);
+  --glass-shine: rgba(255, 255, 255, 0.5);
+  --glass-shade: rgba(255, 255, 255, 0.16);
+  --glass-drop: rgba(16, 20, 23, 0.55);
+  --glass-light: rgba(200, 225, 240, 0.2);
+  --glass-rim: #ffffff;
   --nav-bg: rgba(255, 255, 255, 0.07);
   --nav-border: rgba(255, 255, 255, 0.18);
   --nav-link: #ffffff;
@@ -374,11 +400,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   border-top: 1px solid var(--border);
 }
 
-.section__top {
-  text-align: center;
-  margin-bottom: clamp(36px, 5vw, 56px);
-}
-
 .eyebrow {
   display: inline-block;
   padding: 6px 16px;
@@ -412,7 +433,6 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   border-bottom: 1px solid var(--border);
 }
 .ledger > li + li { border-top: 1px solid var(--border); }
-.ledger__more { margin-top: 32px; }
 
 .entry {
   display: grid;
@@ -568,7 +588,65 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   justify-content: center;
   gap: 12px;
 }
-.contact__email { width: 100%; max-width: 360px; justify-content: center; }
+/* Glass email button. script.js feeds in the pointer: --x/--y place the light,
+   --rx/--ry tilt the glass and --tx/--ty pull it towards the cursor. */
+.contact__email {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: 360px;
+  justify-content: center;
+  font-weight: 500;
+  color: var(--glass-ink);
+  background: var(--glass-fill);
+  border-color: var(--glass-edge);
+  backdrop-filter: blur(2px) saturate(1.3);
+  -webkit-backdrop-filter: blur(2px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 1px var(--glass-shine),
+    inset 0 -8px 14px -10px var(--glass-shade),
+    inset 0 8px 14px -10px var(--glass-shade),
+    0 14px 28px -18px var(--glass-drop);
+  transition: box-shadow 0.4s var(--ease);
+}
+.contact__email,
+.contact__email:hover {
+  transform: perspective(700px) translate(var(--tx, 0px), var(--ty, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.contact__email:active { transform: scale(0.98); }
+.contact__email::before,
+.contact__email::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+/* Soft light under the cursor */
+.contact__email::before {
+  z-index: -1;
+  background: radial-gradient(150px circle at var(--x, 50%) var(--y, 50%), var(--glass-light), transparent 75%);
+}
+/* Rim that brightens nearest the cursor */
+.contact__email::after {
+  padding: 1.5px;
+  background: radial-gradient(110px circle at var(--x, 50%) var(--y, 50%), var(--glass-rim), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.contact__email:is(:hover, :focus-visible, :active)::before,
+.contact__email:is(:hover, :focus-visible, :active)::after { opacity: 1; }
+.contact__email:is(:hover, :focus-visible) {
+  box-shadow:
+    inset 0 1px 1px var(--glass-shine),
+    inset 0 -12px 18px -10px var(--glass-shade),
+    inset 0 12px 18px -10px var(--glass-shade),
+    0 22px 36px -18px var(--glass-drop);
+}
 .socials {
   display: flex;
   justify-content: center;
