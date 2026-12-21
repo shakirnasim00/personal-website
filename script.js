@@ -77,7 +77,7 @@
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  // Glass email button: light, tilt and pull follow the pointer on a soft spring
+  // Glass email button: the light follows the pointer on a soft spring
   var glass = document.querySelector('.contact__email');
   if (glass) {
     var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -86,14 +86,8 @@
     var frame = 0, last = 0;
     var clamp = function (n) { return Math.max(-1, Math.min(1, n)); };
     var paint = function () {
-      var set = function (name, value) { glass.style.setProperty(name, value); };
-      set('--x', (50 + pos.x * 50) + '%');
-      set('--y', (50 + pos.y * 50) + '%');
-      var k = calm.matches ? 0 : 1;
-      set('--rx', (-pos.y * 9 * k) + 'deg');
-      set('--ry', (pos.x * 8 * k) + 'deg');
-      set('--tx', (pos.x * 7 * k) + 'px');
-      set('--ty', (pos.y * 4 * k) + 'px');
+      glass.style.setProperty('--x', (50 + pos.x * 50) + '%');
+      glass.style.setProperty('--y', (50 + pos.y * 50) + '%');
     };
     var step = function (now) {
       var dt = Math.min((now - last) / 1000, 1 / 30);
@@ -115,11 +109,10 @@
       if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
     };
     var follow = function (e) {
-      // Measure the wrapper, which stays still while the button moves
-      var r = glass.parentNode.getBoundingClientRect();
+      var r = glass.getBoundingClientRect();
       aim(
-        clamp((e.clientX - r.left - r.width / 2) / (glass.offsetWidth / 2)),
-        clamp((e.clientY - r.top - r.height / 2) / (glass.offsetHeight / 2))
+        clamp((e.clientX - r.left - r.width / 2) / (r.width / 2)),
+        clamp((e.clientY - r.top - r.height / 2) / (r.height / 2))
       );
     };
     var rest = function () { aim(0, 0); };

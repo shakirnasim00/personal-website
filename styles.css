@@ -588,8 +588,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   justify-content: center;
   gap: 12px;
 }
-/* Glass email button. script.js feeds in the pointer: --x/--y place the light,
-   --rx/--ry tilt the glass and --tx/--ty pull it towards the cursor. */
+/* Glass email button. It stays still; script.js sets --x/--y so the light
+   follows the pointer. */
 .contact__email {
   position: relative;
   isolation: isolate;
@@ -610,11 +610,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     0 14px 28px -18px var(--glass-drop);
   transition: box-shadow 0.4s var(--ease);
 }
-.contact__email,
-.contact__email:hover {
-  transform: perspective(700px) translate(var(--tx, 0px), var(--ty, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-}
-.contact__email:active { transform: scale(0.98); }
+.contact__email:hover { transform: none; }
 .contact__email::before,
 .contact__email::after {
   content: "";
