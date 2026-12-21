@@ -77,10 +77,9 @@
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  // Glass email button: the light follows the pointer on a soft spring
-  var glass = document.querySelector('.contact__email');
-  if (glass) {
-    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Glass buttons: the light follows the pointer on a soft spring
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.btn--glass').forEach(function (glass) {
     // Pointer position relative to the centre, from -1 to 1
     var pos = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, goal = { x: 0, y: 0 };
     var frame = 0, last = 0;
@@ -120,7 +119,7 @@
     glass.addEventListener('pointermove', follow);
     glass.addEventListener('pointerleave', rest);
     glass.addEventListener('pointercancel', rest);
-  }
+  });
 
   // Highlight the nav link for the section in view
   var links = Array.prototype.filter.call(document.querySelectorAll('.nav__links a'), function (a) {
