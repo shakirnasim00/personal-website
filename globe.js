@@ -1,5 +1,5 @@
 /* NodeGlobe: an outlined globe filled with nodes. No dependencies.
-   NodeGlobe.mount("#element", { places: [{ lat, lon, title, text, coords }], ...options })
+   NodeGlobe.mount("#element", { places: [{ lat, lon, title, text }], ...options })
    Colors come from the --globe-* tokens in styles.css, so it follows the theme.
    The places themselves are listed in index.html. */
 (function () {
@@ -199,7 +199,7 @@
     function degrees(v, pos, neg) { return Math.abs(v).toFixed(2) + "\u00b0" + (v < 0 ? neg : pos); }
     function placeTip(base) {
       var p = hover || focus, title = "", text = "", at = "", x, y;
-      if (p && p.z > 0) { title = p.src.title || ""; text = p.src.text || ""; at = p.src.coords ? degrees(p.lat, "N", "S") + " " + degrees(p.lon, "E", "W") : ""; x = p.x; y = p.y; }
+      if (p && p.z > 0) { title = p.src.title || ""; text = p.src.text || ""; at = degrees(p.lat, "N", "S") + " " + degrees(p.lon, "E", "W"); x = p.x; y = p.y; }
       if (!title && !text) { tip.classList.remove("on"); return; }
       if (tb.textContent !== title) tb.textContent = title;
       if (tc.textContent !== at) tc.textContent = at;
