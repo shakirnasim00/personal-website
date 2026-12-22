@@ -68,7 +68,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
 
   <!-- Apply saved theme before paint to avoid a flash -->
   <script>
@@ -105,23 +105,33 @@
   <main id="main">
     <!-- ───────────── Hero ───────────── -->
     <section class="hero" id="top">
-      <div class="container">
-        <h1 class="hero__title reveal">
-          Shakir <em>Nasim</em>
-        </h1>
-        <p class="hero__lede reveal">
-          I build products, work at the intersection of business and technology,
-          explore new ideas, and share what I learn along the way.
-        </p>
-        <div class="hero__meta reveal">
-          <span>Based in <strong>Vancouver, BC</strong></span>
-          <span class="sep" aria-hidden="true">/</span>
-          <span>Local time <strong class="clock" data-tz="America/Vancouver">--:--</strong></span>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 class="hero__title reveal">
+            Shakir <em>Nasim</em>
+          </h1>
+          <p class="hero__lede reveal">
+            I build products, work at the intersection of business and technology,
+            explore new ideas, and share what I learn along the way.
+          </p>
+          <div class="hero__meta reveal">
+            <span>Based in <strong>Vancouver, BC</strong></span>
+            <span class="sep" aria-hidden="true">/</span>
+            <span>Local time <strong class="clock" data-tz="America/Vancouver">--:--</strong></span>
+          </div>
+          <div class="hero__cta reveal">
+            <a class="btn btn--glass btn--lg" href="#contact">Get in touch</a>
+            <a class="btn btn--text btn--lg" href="#writing"><span class="btn__label">Read my writing <span aria-hidden="true">→</span></span></a>
+          </div>
         </div>
-        <div class="hero__cta reveal">
-          <a class="btn btn--glass btn--lg" href="#contact">Get in touch</a>
-          <a class="btn btn--text btn--lg" href="#writing"><span class="btn__label">Read my writing <span aria-hidden="true">→</span></span></a>
-        </div>
+        <!-- Globe: desktop only, loaded by script.js. Add a place to GLOBE_PLACES for each
+             filled-in node: lat/lon (south and west are negative), title, and what you did there. -->
+        <div class="hero__globe reveal" id="globe" role="group" aria-label="Globe of places I've been"></div>
+        <script>
+          var GLOBE_PLACES = [
+            { lat: 49.28, lon: -123.12, title: "Vancouver", text: "Home base" }
+          ];
+        </script>
       </div>
     </section>
 
@@ -319,6 +329,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=22" defer></script>
+  <script src="script.js?v=23" defer></script>
 </body>
 </html>
