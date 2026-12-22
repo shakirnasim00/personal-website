@@ -34,7 +34,7 @@
   --nav-filter: none;
   --nav-shadow: 0 8px 30px -18px rgba(37, 46, 51, 0.35);
 
-  /* Clear glass (email button) */
+  /* Clear glass buttons */
   --glass-ink: #252e33;     /* white text would vanish on the white page */
   --glass-fill: linear-gradient(180deg, rgba(79, 107, 126, 0.07), rgba(79, 107, 126, 0) 45%, rgba(79, 107, 126, 0.05));
   --glass-edge: rgba(79, 107, 126, 0.32);
@@ -388,9 +388,71 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 .btn:active { transform: none; }
 
 .btn--solid { background: var(--ink); color: var(--on-ink); font-weight: 500; }
-.btn--ghost { background: var(--pill-bg); border-color: var(--chip-border); color: var(--ink); }
-.btn--ghost:hover { border-color: var(--border-strong); }
 .btn--lg { padding: 17px 30px; font-size: 17px; }
+
+/* Clear glass (Get in touch, Email). It stays still; script.js sets --x/--y so the light
+   follows the pointer. */
+.btn--glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  font-weight: 500;
+  color: var(--glass-ink);
+  background: var(--glass-fill);
+  border-color: var(--glass-edge);
+  backdrop-filter: blur(2px) saturate(1.3);
+  -webkit-backdrop-filter: blur(2px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 1px var(--glass-shine),
+    inset 0 -8px 14px -10px var(--glass-shade),
+    inset 0 8px 14px -10px var(--glass-shade),
+    0 14px 28px -18px var(--glass-drop);
+  transition: box-shadow 0.4s var(--ease);
+}
+.btn--glass:hover { transform: none; }
+.btn--glass::before,
+.btn--glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+/* Soft light under the cursor */
+.btn--glass::before {
+  z-index: -1;
+  background: radial-gradient(150px circle at var(--x, 50%) var(--y, 50%), var(--glass-light), transparent 75%);
+}
+/* Rim that brightens nearest the cursor */
+.btn--glass::after {
+  padding: 1.5px;
+  background: radial-gradient(110px circle at var(--x, 50%) var(--y, 50%), var(--glass-rim), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.btn--glass:is(:hover, :focus-visible, :active)::before,
+.btn--glass:is(:hover, :focus-visible, :active)::after { opacity: 1; }
+.btn--glass:is(:hover, :focus-visible) {
+  box-shadow:
+    inset 0 1px 1px var(--glass-shine),
+    inset 0 -12px 18px -10px var(--glass-shade),
+    inset 0 12px 18px -10px var(--glass-shade),
+    0 22px 36px -18px var(--glass-drop);
+}
+
+/* Quiet companion to a glass button: underlined text, no pill */
+.btn--text { padding-left: 12px; padding-right: 12px; color: var(--ink); }
+.btn--text:hover { transform: none; }
+.btn--text .btn__label {
+  padding-bottom: 3px;
+  margin-bottom: -4px; /* underline hangs below, so the label stays level with the button */
+  border-bottom: 1px solid var(--tone);
+  transition: border-color 0.3s;
+}
+.btn--text:hover .btn__label { border-color: var(--ink); }
 
 /* ==========================================================================
    Sections
@@ -588,65 +650,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   justify-content: center;
   gap: 12px;
 }
-/* Glass email button. script.js feeds in the pointer: --x/--y place the light,
-   --rx/--ry tilt the glass and --tx/--ty pull it towards the cursor. */
-.contact__email {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  width: 100%;
-  max-width: 360px;
-  justify-content: center;
-  font-weight: 500;
-  color: var(--glass-ink);
-  background: var(--glass-fill);
-  border-color: var(--glass-edge);
-  backdrop-filter: blur(2px) saturate(1.3);
-  -webkit-backdrop-filter: blur(2px) saturate(1.3);
-  box-shadow:
-    inset 0 1px 1px var(--glass-shine),
-    inset 0 -8px 14px -10px var(--glass-shade),
-    inset 0 8px 14px -10px var(--glass-shade),
-    0 14px 28px -18px var(--glass-drop);
-  transition: box-shadow 0.4s var(--ease);
-}
-.contact__email,
-.contact__email:hover {
-  transform: perspective(700px) translate(var(--tx, 0px), var(--ty, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-}
-.contact__email:active { transform: scale(0.98); }
-.contact__email::before,
-.contact__email::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s var(--ease);
-}
-/* Soft light under the cursor */
-.contact__email::before {
-  z-index: -1;
-  background: radial-gradient(150px circle at var(--x, 50%) var(--y, 50%), var(--glass-light), transparent 75%);
-}
-/* Rim that brightens nearest the cursor */
-.contact__email::after {
-  padding: 1.5px;
-  background: radial-gradient(110px circle at var(--x, 50%) var(--y, 50%), var(--glass-rim), transparent);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-.contact__email:is(:hover, :focus-visible, :active)::before,
-.contact__email:is(:hover, :focus-visible, :active)::after { opacity: 1; }
-.contact__email:is(:hover, :focus-visible) {
-  box-shadow:
-    inset 0 1px 1px var(--glass-shine),
-    inset 0 -12px 18px -10px var(--glass-shade),
-    inset 0 12px 18px -10px var(--glass-shade),
-    0 22px 36px -18px var(--glass-drop);
-}
+.contact__email { width: 100%; max-width: 360px; justify-content: center; }
 .socials {
   display: flex;
   justify-content: center;
@@ -746,7 +750,13 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .footer__inner { flex-direction: column; }
   .hero__meta { gap: 8px; font-size: 13.5px; }
   .btn--lg { padding: 14px 22px; font-size: 15px; }
+  .btn--text { padding-left: 8px; padding-right: 8px; }
   .hero, .page-head { padding-top: 132px; }
+}
+
+/* Link wraps under the button here, so line up their left edges */
+@media (max-width: 345px) {
+  .btn--text { padding-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
