@@ -176,8 +176,8 @@
       }
       for (i = 0; i < 4; i++) { cx.globalAlpha = 0.35 + i * 0.17; cx.fill(groups[i]); }
 
-      // Highlighted places: blue with a white edge and a soft glow.
-      var base = Math.max(3.6, R / 66);
+      // Highlighted places: a small square, like the one on the card, with a soft glow.
+      var base = Math.max(4, R / 58);
       for (i = 0; i < places.length; i++) {
         var p = places[i]; project(p.v[0], p.v[1], p.v[2], q);
         p.x = q[0]; p.y = q[1]; p.z = q[2];
@@ -187,9 +187,9 @@
         r = base * (0.7 + 0.3 * q[2]) * (1 + 0.45 * p.grow);
         cx.globalAlpha = Math.min(1, q[2] * 6);
         cx.save(); cx.shadowColor = o.glow; cx.shadowBlur = (10 + 14 * p.grow) * dpr;
-        cx.beginPath(); cx.arc(q[0], q[1], r + 1.5, 0, 7); cx.fillStyle = o.edge; cx.fill(); cx.restore();
-        cx.beginPath(); cx.arc(q[0], q[1], r, 0, 7); cx.fillStyle = o.highlight; cx.fill();
-        if (p === focus) { cx.lineWidth = 1.4; cx.beginPath(); cx.arc(q[0], q[1], r + 6, 0, 7); cx.stroke(); }
+        cx.fillStyle = o.edge; cx.fillRect(q[0] - r - 1.5, q[1] - r - 1.5, 2 * r + 3, 2 * r + 3); cx.restore();
+        cx.fillStyle = o.highlight; cx.fillRect(q[0] - r, q[1] - r, 2 * r, 2 * r);
+        if (p === focus) { cx.lineWidth = 1.4; cx.strokeRect(q[0] - r - 6, q[1] - r - 6, 2 * r + 12, 2 * r + 12); }
       }
       cx.globalAlpha = 1;
       placeTip(base);
