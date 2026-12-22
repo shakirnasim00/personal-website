@@ -388,6 +388,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 }
 .hero__meta strong { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
 .hero__meta .sep { opacity: 0.6; }
+.clock { white-space: nowrap; }
+.clock span { display: inline-block; width: 0.66em; text-align: center; }
 
 .hero__cta {
   display: flex;
@@ -794,9 +796,15 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   .hero, .page-head { padding-top: 132px; }
 }
 
+/* Keep location and time on one line on smaller phones */
+@media (max-width: 400px) {
+  .hero__meta { gap: 6px; font-size: 12.5px; }
+}
+
 /* Link wraps under the button here, so line up their left edges */
 @media (max-width: 345px) {
   .btn--text { padding-left: 0; }
+  .hero__meta .sep { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
