@@ -81,20 +81,35 @@
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  // Hero globe: only fetched on desktop widths, once the page is up
+  // Globe: beside the intro on desktop, in its own section below it on smaller
+  // screens, where it's only fetched as you scroll towards it
   var globe = document.getElementById('globe');
   if (globe) {
     var wide = window.matchMedia('(min-width: 1000px)');
+    var beside = globe.parentNode, below = document.getElementById('globe-slot');
+    var requested = false;
     var loadGlobe = function () {
-      if (!wide.matches) return;
-      wide.removeEventListener('change', loadGlobe);
+      if (requested) return;
+      requested = true;
       var s = document.createElement('script');
-      s.src = '/globe.js?v=2';
+      s.src = '/globe.js?v=3';
       s.onload = function () { window.NodeGlobe.mount(globe, { places: window.GLOBE_PLACES, start: [24, -98] }); };
       document.body.appendChild(s);
     };
-    wide.addEventListener('change', loadGlobe);
-    loadGlobe();
+    var placeGlobe = function () {
+      (wide.matches ? beside : below).appendChild(globe);
+      if (wide.matches || !('IntersectionObserver' in window)) loadGlobe();
+    };
+    wide.addEventListener('change', placeGlobe);
+    placeGlobe();
+    if (!requested) {
+      var near = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (e) { return e.isIntersecting; })) return;
+        near.disconnect();
+        loadGlobe();
+      }, { rootMargin: '300px 0px' });
+      near.observe(below);
+    }
   }
 
   // Glass buttons: the light follows the pointer on a soft spring
