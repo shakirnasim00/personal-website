@@ -7,8 +7,7 @@
   var DEFAULTS = {
     places: [],
     lineWidth: 0.9,
-    spin: 3,                // degrees per second while nobody is hovering, 0 to stop
-    steer: 0.45,            // how strongly mouse movement turns the globe, 0 to turn off
+    spin: 3,                // degrees per second; stops while the mouse is over the globe, 0 to turn off
     tilt: 18,               // latitude the globe settles back to
     start: null             // [lat, lon] to face first
   };
@@ -87,10 +86,11 @@
       '.box{position:relative;width:100%;aspect-ratio:1}' +
       'canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}' +
       'canvas.drag{cursor:grabbing}canvas.hit{cursor:pointer}' +
-      '.tip{position:absolute;left:0;top:0;box-sizing:border-box;width:max-content;max-width:min(260px,80%);padding:11px 14px 12px;background:var(--globe-tip);color:var(--body);border:1px solid var(--border-strong);border-radius:12px;box-shadow:var(--nav-shadow);font-size:14px;line-height:1.45;text-align:left;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .14s}' +
+      '.tip{position:absolute;left:0;top:0;box-sizing:border-box;width:max-content;max-width:min(280px,80%);padding:14px 20px 14px 16px;background:var(--globe-tip);color:var(--label);border:1px solid var(--globe-tip-line);font:400 12.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .14s}' +
       '.tip.on{opacity:1;visibility:visible}' +
-      '.tip b{display:block;font-size:15px;font-weight:500;line-height:1.3;color:var(--ink)}.tip b:empty,.tip span:empty{display:none}' +
-      '.tip span{display:block;white-space:pre-line;overflow-wrap:anywhere}.tip b+span{margin-top:3px}' +
+      '.tip b{display:flex;align-items:center;gap:12px;font-weight:400;color:var(--accent)}.tip b::before{content:"";flex:none;width:8px;height:8px;background:currentColor}' +
+      '.tip b:empty,.tip span:empty{display:none}' +
+      '.tip span{display:block;white-space:pre-line;overflow-wrap:anywhere}.tip b+span{margin-top:8px}' +
       'ul{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);list-style:none}' +
       '@media (prefers-reduced-motion:reduce){.tip{transition:none}}' +
       '</style><div class="box"><canvas aria-hidden="true"></canvas><div class="tip" aria-hidden="true"><b></b><span></span></div><ul></ul></div>';
@@ -99,7 +99,7 @@
 
     var places = [], lattice = w.nodes, S = 0, R = 0, dpr = 1;
     var lon0 = -30, lat0 = o.tilt, vx = 0, vy = 0, fly = null;
-    var hover = null, focus = null, inside = false, mouse = null, sx = 0, sy = 0, drag = null, last = 0, visible = true, raf = 0;
+    var hover = null, focus = null, inside = false, mouse = null, drag = null, last = 0, visible = true, raf = 0;
 
     function setPlaces(next) {
       places = (next || []).map(function (p) { return { src: p, lat: +p.lat, lon: +p.lon, v: vec(+p.lat, +p.lon), grow: 0 }; });
@@ -218,13 +218,10 @@
         lon0 = fly.a + fly.da * e; lat0 = fly.b + fly.db * e;
         if (fly.t === 1) fly = null;
       } else if (!drag) {
-        var idle = !inside && !focus && !hover && !still.matches, soft = Math.min(1, dt * 3);
+        var idle = !inside && !focus && !hover && !still.matches, soft = Math.min(1, dt * (inside ? 14 : 3));
         vx += ((idle ? -o.spin : 0) - vx) * soft; vy -= vy * soft;
-        // Glide toward where the mouse has steered, and hold still on a highlighted place.
-        if (hover) sx = sy = 0;
-        var step = 1 - Math.exp(-dt * 9), mx = sx * step, my = sy * step; sx -= mx; sy -= my;
-        lon0 += vx * dt + mx;
-        lat0 += vy * dt + my + (idle ? (o.tilt - lat0) * Math.min(1, dt * 0.5) : 0);
+        lon0 += vx * dt;
+        lat0 += vy * dt + (idle ? (o.tilt - lat0) * Math.min(1, dt * 0.5) : 0);
         lat0 = Math.max(-80, Math.min(80, lat0));
         if (inside && mouse) look(mouse, 14);
       }
@@ -258,16 +255,15 @@
     cv.addEventListener("pointerdown", function (e) {
       if (e.button) return;
       drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: e.timeStamp, moved: false };
-      fly = null; vx = vy = sx = sy = 0; cv.setPointerCapture(e.pointerId);
+      fly = null; vx = vy = 0; cv.setPointerCapture(e.pointerId);
     });
     cv.addEventListener("pointermove", function (e) {
       if (!drag) {
         if (e.pointerType === "touch") return;
-        var pt = at(e), was = mouse;
+        var pt = at(e);
         inside = Math.hypot(pt[0] - S / 2, pt[1] - S / 2) < R + 8;
         mouse = inside ? pt : null;
         look(pt, 14);
-        if (inside && was && !hover && !fly) { sx -= (pt[0] - was[0]) * 57 / R * o.steer; sy += (pt[1] - was[1]) * 57 / R * o.steer; }
         return wake();
       }
       if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 5) return;

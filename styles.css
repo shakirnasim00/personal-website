@@ -52,6 +52,7 @@
   --globe-glow: #4f7dff;
   --globe-rim: #8496a2;
   --globe-tip: rgba(255, 255, 255, 0.96);
+  --globe-tip-line: var(--border-strong);
 
   /* Slate gradient used behind the whole page in dark mode */
   --hero-grad: linear-gradient(105deg, #3f484f 0%, #55616b 42%, #7e8d99 78%, #9aaab6 100%);
@@ -106,7 +107,8 @@
     --globe-edge: #ffffff;
     --globe-glow: #7ea0ff;
     --globe-rim: #d3e0e9;
-    --globe-tip: rgba(26, 31, 35, 0.94);
+    --globe-tip: rgba(63, 72, 79, 0.96);
+    --globe-tip-line: var(--border-strong);
     --nav-bg: rgba(255, 255, 255, 0.07);
     --nav-border: rgba(255, 255, 255, 0.18);
     --nav-link: #ffffff;
@@ -156,7 +158,8 @@
   --globe-edge: #ffffff;
   --globe-glow: #7ea0ff;
   --globe-rim: #d3e0e9;
-  --globe-tip: rgba(26, 31, 35, 0.94);
+  --globe-tip: rgba(63, 72, 79, 0.96);
+  --globe-tip-line: var(--border-strong);
   --nav-bg: rgba(255, 255, 255, 0.07);
   --nav-border: rgba(255, 255, 255, 0.18);
   --nav-link: #ffffff;
