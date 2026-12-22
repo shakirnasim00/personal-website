@@ -402,17 +402,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
    screens (script.js moves it at the same width) */
 .hero__globe { aspect-ratio: 1; }
 .hero .hero__globe { display: none; }
-.section.globe-mini { padding: clamp(48px, 8vw, 72px) 0; }
-.globe-mini__label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.globe-mini__slot { max-width: 480px; aspect-ratio: 1; margin: 24px auto 0; }
+.globe-mini__slot { max-width: 480px; aspect-ratio: 1; margin: 0 auto; }
 @media (min-width: 1000px) {
   .hero__grid {
     display: grid;
