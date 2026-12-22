@@ -77,6 +77,22 @@
     items.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
+  // Hero globe: only fetched on desktop widths, once the page is up
+  var globe = document.getElementById('globe');
+  if (globe) {
+    var wide = window.matchMedia('(min-width: 1000px)');
+    var loadGlobe = function () {
+      if (!wide.matches) return;
+      wide.removeEventListener('change', loadGlobe);
+      var s = document.createElement('script');
+      s.src = '/globe.js?v=1';
+      s.onload = function () { window.NodeGlobe.mount(globe, { places: window.GLOBE_PLACES, start: [24, -98] }); };
+      document.body.appendChild(s);
+    };
+    wide.addEventListener('change', loadGlobe);
+    loadGlobe();
+  }
+
   // Glass buttons: the light follows the pointer on a soft spring
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.btn--glass').forEach(function (glass) {
