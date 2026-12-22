@@ -177,7 +177,7 @@
       for (i = 0; i < 4; i++) { cx.globalAlpha = 0.35 + i * 0.17; cx.fill(groups[i]); }
 
       // Highlighted places: a small square, like the one on the card, with a soft glow.
-      var base = Math.max(4, R / 58);
+      var base = Math.max(3.4, R / 68);
       for (i = 0; i < places.length; i++) {
         var p = places[i]; project(p.v[0], p.v[1], p.v[2], q);
         p.x = q[0]; p.y = q[1]; p.z = q[2];
