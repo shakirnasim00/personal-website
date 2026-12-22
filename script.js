@@ -50,14 +50,18 @@
     var fmt;
     try {
       fmt = new Intl.DateTimeFormat([], {
-        hour: '2-digit', minute: '2-digit', timeZone: clock.dataset.tz || undefined
+        hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: clock.dataset.tz || undefined
       });
     } catch (e) {
-      fmt = new Intl.DateTimeFormat([], { hour: '2-digit', minute: '2-digit' });
+      fmt = new Intl.DateTimeFormat([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
-    var tick = function () { clock.textContent = fmt.format(new Date()); };
+    // Re-aim at the next whole second each time, so it never drifts or skips
+    var tick = function () {
+      // Poppins has no equal-width digits, so each one gets its own fixed-width slot
+      clock.innerHTML = fmt.format(new Date()).replace(/\d/g, '<span>$&</span>');
+      setTimeout(tick, 1000 - (Date.now() % 1000));
+    };
     tick();
-    setInterval(tick, 15000);
   }
 
   // Reveal-on-scroll, with a small stagger for items revealed together
