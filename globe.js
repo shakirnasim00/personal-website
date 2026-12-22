@@ -1,5 +1,5 @@
 /* NodeGlobe: an outlined globe filled with nodes. No dependencies.
-   NodeGlobe.mount("#element", { places: [{ lat, lon, title, text }], ...options })
+   NodeGlobe.mount("#element", { places: [{ lat, lon, title, text, coords }], ...options })
    Colors come from the --globe-* tokens in styles.css, so it follows the theme.
    The places themselves are listed in index.html. */
 (function () {
@@ -86,14 +86,14 @@
       '.box{position:relative;width:100%;aspect-ratio:1}' +
       'canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}' +
       'canvas.drag{cursor:grabbing}canvas.hit{cursor:pointer}' +
-      '.tip{position:absolute;left:0;top:0;box-sizing:border-box;width:max-content;max-width:min(280px,80%);padding:14px 20px 14px 16px;background:var(--globe-tip);color:var(--label);border:1px solid var(--globe-tip-line);font:400 12.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .14s}' +
+      '.tip{position:absolute;left:0;top:0;box-sizing:border-box;width:max-content;max-width:min(340px,90%);padding:14px 20px 14px 16px;background:var(--globe-tip);color:var(--label);border:1px solid var(--globe-tip-line);font:400 12.5px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-align:left;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .14s}' +
       '.tip.on{opacity:1;visibility:visible}' +
-      '.tip b{display:flex;align-items:center;gap:12px;font-weight:400;color:var(--accent)}.tip b::before{content:"";flex:none;width:8px;height:8px;background:currentColor}' +
-      '.tip b:empty,.tip span:empty{display:none}' +
+      '.tip em{font-style:normal}.tip b{display:flex;align-items:center;gap:12px;font-weight:400;color:var(--accent)}.tip b::before{content:"";flex:none;width:8px;height:8px;background:currentColor}' +
+      '.tip i{font-style:normal;color:var(--label);white-space:nowrap}.tip i:empty,.tip span:empty{display:none}' +
       '.tip span{display:block;white-space:pre-line;overflow-wrap:anywhere}.tip b+span{margin-top:8px}' +
       'ul{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);list-style:none}' +
       '@media (prefers-reduced-motion:reduce){.tip{transition:none}}' +
-      '</style><div class="box"><canvas aria-hidden="true"></canvas><div class="tip" aria-hidden="true"><b></b><span></span></div><ul></ul></div>';
+      '</style><div class="box"><canvas aria-hidden="true"></canvas><div class="tip" aria-hidden="true"><b><em></em><i></i></b><span></span></div><ul></ul></div>';
     var box = root.querySelector(".box"), cv = root.querySelector("canvas"), cx = cv.getContext("2d");
     var tip = root.querySelector(".tip"), list = root.querySelector("ul");
 
@@ -195,12 +195,14 @@
       placeTip(base);
     }
 
-    var tb = tip.children[0], ts = tip.children[1];
+    var tb = tip.querySelector("em"), tc = tip.querySelector("i"), ts = tip.querySelector("span");
+    function degrees(v, pos, neg) { return Math.abs(v).toFixed(2) + "\u00b0" + (v < 0 ? neg : pos); }
     function placeTip(base) {
-      var p = hover || focus, title = "", text = "", x, y;
-      if (p && p.z > 0) { title = p.src.title || ""; text = p.src.text || ""; x = p.x; y = p.y; }
+      var p = hover || focus, title = "", text = "", at = "", x, y;
+      if (p && p.z > 0) { title = p.src.title || ""; text = p.src.text || ""; at = p.src.coords ? degrees(p.lat, "N", "S") + " " + degrees(p.lon, "E", "W") : ""; x = p.x; y = p.y; }
       if (!title && !text) { tip.classList.remove("on"); return; }
       if (tb.textContent !== title) tb.textContent = title;
+      if (tc.textContent !== at) tc.textContent = at;
       if (ts.textContent !== text) ts.textContent = text;
       tip.classList.add("on");
       var tw = tip.offsetWidth, th = tip.offsetHeight, gap = base * 1.5 + 9;

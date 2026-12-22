@@ -85,7 +85,7 @@
       if (!wide.matches) return;
       wide.removeEventListener('change', loadGlobe);
       var s = document.createElement('script');
-      s.src = '/globe.js?v=1';
+      s.src = '/globe.js?v=2';
       s.onload = function () { window.NodeGlobe.mount(globe, { places: window.GLOBE_PLACES, start: [24, -98] }); };
       document.body.appendChild(s);
     };

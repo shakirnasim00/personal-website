@@ -125,11 +125,13 @@
           </div>
         </div>
         <!-- Globe: desktop only, loaded by script.js. Add a place to GLOBE_PLACES for each
-             filled-in node: lat/lon (south and west are negative), title, and what you did there. -->
+             filled-in node: lat/lon (south and west are negative), title, and what you did there.
+             coords: true also shows the coordinates on the card. -->
         <div class="hero__globe reveal" id="globe" role="group" aria-label="Globe of places I've been"></div>
         <script>
           var GLOBE_PLACES = [
-            { lat: 49.28, lon: -123.12, title: "Vancouver", text: "Home base" }
+            { lat: 49.28, lon: -123.12, title: "Vancouver", text: "Home base" },
+            { lat: 45.42, lon: -75.70, title: "Ottawa", text: "Place of birth", coords: true }
           ];
         </script>
       </div>
@@ -329,6 +331,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=23" defer></script>
+  <script src="script.js?v=24" defer></script>
 </body>
 </html>
