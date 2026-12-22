@@ -92,6 +92,7 @@
       '.tip i{font-style:normal;color:var(--label);white-space:nowrap}.tip i:empty,.tip span:empty{display:none}' +
       '.tip span{display:block;white-space:pre-line;overflow-wrap:anywhere}.tip b+span{margin-top:8px}' +
       'ul{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);list-style:none}' +
+      '@media (max-width:400px){.tip{max-width:100%;padding:12px 14px;font-size:11.5px}}' +
       '@media (prefers-reduced-motion:reduce){.tip{transition:none}}' +
       '</style><div class="box"><canvas aria-hidden="true"></canvas><div class="tip" aria-hidden="true"><b><em></em><i></i></b><span></span></div><ul></ul></div>';
     var box = root.querySelector(".box"), cv = root.querySelector("canvas"), cx = cv.getContext("2d");

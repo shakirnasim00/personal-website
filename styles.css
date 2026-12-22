@@ -398,8 +398,11 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
   margin-top: 40px;
 }
 
-/* Globe beside the intro, desktop only (script.js loads it at the same width) */
-.hero__globe { display: none; }
+/* Globe: beside the intro on desktop, in its own section below on smaller
+   screens (script.js moves it at the same width) */
+.hero__globe { aspect-ratio: 1; }
+.hero .hero__globe { display: none; }
+.globe-mini__slot { max-width: 480px; aspect-ratio: 1; margin: 0 auto; }
 @media (min-width: 1000px) {
   .hero__grid {
     display: grid;
@@ -407,7 +410,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     align-items: center;
     gap: clamp(32px, 4vw, 56px);
   }
-  .hero__globe { display: block; aspect-ratio: 1; }
+  .hero .hero__globe { display: block; }
+  .globe-mini { display: none; }
   .hero__title { font-size: clamp(80px, 8.4vw, 108px); }
   .hero__lede { font-size: clamp(18px, 1.6vw, 21px); }
 }

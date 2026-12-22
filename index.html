@@ -68,7 +68,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
 
   <!-- Apply saved theme before paint to avoid a flash -->
   <script>
@@ -124,7 +124,7 @@
             <a class="btn btn--text btn--lg" href="#writing"><span class="btn__label">Read my writing <span aria-hidden="true">→</span></span></a>
           </div>
         </div>
-        <!-- Globe: desktop only, loaded by script.js. Add a place to GLOBE_PLACES for each
+        <!-- Globe: beside the intro on desktop, in its own section below on smaller screens. Add a place to GLOBE_PLACES for each
              filled-in node: lat/lon (south and west are negative), title, and what you did there.
              The card shows the coordinates too. -->
         <div class="hero__globe reveal" id="globe" role="group" aria-label="Globe of places I've been"></div>
@@ -142,6 +142,19 @@
         </script>
       </div>
     </section>
+
+    <!-- ───────────── Globe (phones and tablets) ───────────── -->
+    <!-- script.js moves the hero globe in here on screens under 1000px -->
+    <section class="section globe-mini" aria-label="Places I've been">
+      <div class="container">
+        <header class="section__intro reveal">
+          <span class="section__num">00</span>
+          <h2 class="section__title">Places</h2>
+        </header>
+        <div class="globe-mini__slot" id="globe-slot"></div>
+      </div>
+    </section>
+    <noscript><style>.globe-mini { display: none; }</style></noscript>
 
     <!-- ───────────── About ───────────── -->
     <section class="section" id="about">
@@ -337,6 +350,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=25" defer></script>
+  <script src="script.js?v=26" defer></script>
 </body>
 </html>
