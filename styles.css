@@ -44,12 +44,12 @@
   --glass-light: rgba(110, 156, 186, 0.3);
   --glass-rim: #4f6b7e;
 
-  /* Hero globe: grey nodes, places as filled squares */
+  /* Hero globe: grey nodes, places as navy squares */
   --globe-line: #8496a2;
   --globe-node: #7f8c95;
-  --globe-highlight: var(--accent);
+  --globe-highlight: #1d43b5;
   --globe-edge: #ffffff;
-  --globe-glow: #4f6b7e;
+  --globe-glow: #4f7dff;
   --globe-rim: #8496a2;
   --globe-tip: rgba(255, 255, 255, 0.96);
   --globe-tip-line: var(--border-strong);
@@ -103,9 +103,9 @@
     --glass-rim: #ffffff;
     --globe-line: #ffffff;
     --globe-node: #ffffff;
-    --globe-highlight: var(--accent);
-    --globe-edge: #3f484f;
-    --globe-glow: #ffffff;
+    --globe-highlight: #1d43b5;
+    --globe-edge: #ffffff;
+    --globe-glow: #7ea0ff;
     --globe-rim: #d3e0e9;
     --globe-tip: rgba(63, 72, 79, 0.96);
     --globe-tip-line: var(--border-strong);
@@ -154,9 +154,9 @@
   --glass-rim: #ffffff;
   --globe-line: #ffffff;
   --globe-node: #ffffff;
-  --globe-highlight: var(--accent);
-  --globe-edge: #3f484f;
-  --globe-glow: #ffffff;
+  --globe-highlight: #1d43b5;
+  --globe-edge: #ffffff;
+  --globe-glow: #7ea0ff;
   --globe-rim: #d3e0e9;
   --globe-tip: rgba(63, 72, 79, 0.96);
   --globe-tip-line: var(--border-strong);
